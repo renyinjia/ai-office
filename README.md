@@ -48,12 +48,12 @@ API keys and runtime tokens must remain server-side; never prefix them with `NEX
 
 - `app/page.tsx`: office dashboard, employee directory, task overview and chat UI.
 - `components/OfficeScene.tsx`: interactive 3D office built with React Three Fiber and Drei.
-- `app/api/`: same-origin server API routes.
+- `app/api/`: same-origin server API routes, including task coordination.
 - `lib/runtime.ts`: server-only runtime adapter and provider selection.
-- `lib/agents.ts`: local employee registry and role prompts.
+- `lib/agents.ts`: local employee registry and role prompts.\n- `lib/tasks.ts` + `components/TaskBoard.tsx`: internal task assignment, status tracking, and specialist handoffs.
 
 The direct HTTP adapter is not a native OpenClaw Gateway WebSocket client. It establishes the server-side adapter boundary so a protocol-specific gateway adapter can be added safely.
 
 ## Security notes
 
-The current chat adapter only forwards text to a configured model endpoint. It does not execute tools, access repositories, send email, or perform external actions. Add explicit permissions and human approval before enabling those capabilities.
+The chat adapter only forwards text to a configured model endpoint. The collaboration board supports internal task assignment, progress updates, and handoff between specialists. Task records currently live in server-process memory and reset when the server restarts; use a shared database before deploying multiple instances. Handoffs update ownership and an event trail but do not yet trigger autonomous agent execution. No tools, repository access, email, or external actions are enabled. Add explicit permissions and human approval before enabling external capabilities.
