@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useMemo, useState } from "react";
 import { Activity, ArrowUpRight, Bot, Building2, CheckCircle2, ChevronRight, CircleHelp, Command, Cpu, MessageSquare, Plus, Send, Sparkles, Users, Zap } from "lucide-react";
 import { agents, departments, type Agent, type Department } from "@/lib/agents";
+import TaskBoard from "@/components/TaskBoard";
 
 const OfficeScene = dynamic(() => import("@/components/OfficeScene"), { ssr: false, loading: () => <div className="scene-loading">Preparing your 3D headquarters…</div> });
 
@@ -105,6 +106,7 @@ export default function Home() {
           <div className="activity-panel"><div className="panel-heading"><div><h3>Work in progress</h3><p>Current assignments across the office</p></div><span className="live-pill"><i /> LIVE</span></div><div className="work-items">{agents.filter((agent) => agent.status === "working").slice(0, 4).map((agent) => <div className="work-item" key={agent.id}><span className="work-avatar" style={{ background: agent.color }}>{agent.name[0]}</span><div><strong>{agent.task}</strong><small>{agent.name} · {agent.department}</small></div><span className="working-label">In progress</span></div>)}</div></div>
           <div className="chat-panel"><div className="panel-heading"><div><h3><MessageSquare size={16} /> Talk to {selected.name}</h3><p>{selected.title}</p></div><span className="agent-presence"><i /> {selected.status}</span></div><div className="chat-messages">{currentMessages.map((message, index) => <div key={index} className={"chat-bubble " + message.role}>{message.content}</div>)}{sending && <div className="chat-bubble assistant typing">Thinking…</div>}</div>{error && <p className="chat-error">{error}</p>}<form className="chat-composer" onSubmit={(event) => { event.preventDefault(); void sendMessage(); }}><input value={draft} onChange={(event) => setDraft(event.target.value)} placeholder={"Message " + selected.name + "…"} aria-label="Message your AI employee" /><button disabled={sending || !draft.trim()} aria-label="Send message"><Send size={16} /></button></form><div className="chat-footnote"><Bot size={13} /> Requires an AI runtime configured in server environment.</div></div>
         </section>
+        <TaskBoard />
         <footer className="footer"><span>NEXUS AI OFFICE</span><span>Built for thoughtful human + AI collaboration</span></footer>
       </section>
     </main>
