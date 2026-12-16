@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Activity, ArrowUpRight, Bot, Building2, CheckCircle2, ChevronRight, CircleHelp, Command, Cpu, MessageSquare, Plus, Send, Sparkles, Users, Zap } from "lucide-react";
 import { agents, departments, type Agent, type Department } from "@/lib/agents";
 
@@ -18,6 +18,26 @@ export default function Home() {
   const [draft, setDraft] = useState("");
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
+  const [runtimeStatus, setRuntimeStatus] = useState("Checking…");
+  const [runtimeMode, setRuntimeMode] = useState("unknown");
+
+  useEffect(() => {
+    let active = true;
+    const refresh = async () => {
+      try {
+        const response = await fetch("/api/runtime/health", { cache: "no-store" });
+        const data = await response.json();
+        if (!active) return;
+        setRuntimeMode(data.mode || "unknown");
+        setRuntimeStatus(data.status === "connected" ? "Connected" : data.status === "configured" ? "Configured" : data.status === "unreachable" ? "Offline" : "Not configured");
+      } catch {
+        if (active) setRuntimeStatus("Unavailable");
+      }
+    };
+    void refresh();
+    const interval = window.setInterval(refresh, 30000);
+    return () => { active = false; window.clearInterval(interval); };
+  }, []);
   const selected = agents.find((agent) => agent.id === selectedId) ?? agents[0];
   const currentMessages = messages[selected.id] ?? [];
   const visibleAgents = useMemo(() => agents.filter((agent) => activeDepartment === "All" || agent.department === activeDepartment), [activeDepartment]);
@@ -57,7 +77,7 @@ export default function Home() {
         <button className="nav-item" onClick={() => setSelectedId("ceo")}><Activity size={17} /> Command center</button>
         <div className="workspace-label department-label">DEPARTMENTS</div>
         {departments.map((department) => <button key={department} className={"department-link " + (activeDepartment === department ? "chosen" : "")} onClick={() => setActiveDepartment(department)}><i style={{ background: agents.find((agent) => agent.department === department)?.color ?? "#e9bd72" }} />{department}</button>)}
-        <div className="sidebar-bottom"><div className="connection-card"><span className="connection-icon"><Zap size={15} /></span><div><strong>AI runtime</strong><small>{process.env.NEXT_PUBLIC_RUNTIME_LABEL || "Not configured"}</small></div><span className="status-dot" /></div><div className="profile"><div className="avatar">N</div><div><strong>Workspace owner</strong><small>Administrator</small></div><CircleHelp size={16} /></div></div>
+        <div className="sidebar-bottom"><div className="connection-card"><span className="connection-icon"><Zap size={15} /></span><div><strong>AI runtime</strong><small>{runtimeStatus} · {runtimeMode}</small></div><span className="status-dot" /></div><div className="profile"><div className="avatar">N</div><div><strong>Workspace owner</strong><small>Administrator</small></div><CircleHelp size={16} /></div></div>
       </aside>
 
       <section className="main-content">
@@ -69,7 +89,7 @@ export default function Home() {
           <Stat icon={<Users size={17} />} label="Total workforce" value={String(agents.length).padStart(2, "0")} note="Across 5 departments" />
           <Stat icon={<Activity size={17} />} label="Active agents" value={String(activeCount).padStart(2, "0")} note="Currently on assignment" />
           <Stat icon={<CheckCircle2 size={17} />} label="Departments" value="05" note="Specialist teams" />
-          <Stat icon={<Cpu size={17} />} label="Runtime" value="Ready" note="Connect a model to chat" />
+          <Stat icon={<Cpu size={17} />} label="Runtime" value={runtimeStatus === "Connected" || runtimeStatus === "Configured" ? "Online" : "Setup"} note={runtimeMode === "direct-http" ? "Direct HTTP adapter" : runtimeMode === "openai-compatible" ? "Hosted model API" : "Add runtime credentials"} />
         </section>
 
         <div className="section-heading"><div><h3><Building2 size={17} /> Explore your office</h3><p>A shared space for your AI employees</p></div><span className="floor-tag">HEADQUARTERS · FLOOR 01</span></div>
