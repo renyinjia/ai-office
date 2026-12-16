@@ -1,14 +1,14 @@
 import { NextResponse } from "next/server";
+import { getRuntimeHealth } from "@/lib/runtime";
 
 export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const configured = Boolean(process.env.AI_BASE_URL && process.env.AI_API_KEY && process.env.AI_MODEL);
+  const health = await getRuntimeHealth();
   return NextResponse.json({
-    status: "ok",
     service: "nexus-office",
-    adapter: "openai-compatible",
-    modelConfigured: configured,
+    ...health,
     timestamp: new Date().toISOString()
   });
 }
