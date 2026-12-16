@@ -23,6 +23,33 @@ header{height:72px;padding:0 26px;display:flex;align-items:center;justify-conten
 .chat-row input{min-width:0;flex:1;background:#07111f;border:1px solid #315575;border-radius:7px;padding:9px;color:white;font-size:11px}
 .chat-row button{background:#176087;border:0;color:white;border-radius:7px;padding:0 11px;cursor:pointer}
 @media(max-width:900px){.layout{grid-template-columns:1fr}.stage{height:65vh;min-height:450px}.dashboard{grid-template-columns:repeat(2,1fr)}.side{order:2}}@media(max-width:520px){header{padding:0 15px}.dashboard{padding:12px}.layout{padding:0 12px 15px}.stage{min-height:420px}.live{font-size:10px}}
+
+/* CARTOON UI THEME */
+:root{--bg:#fff4dc;--panel:#fffdf5;--line:#493b59;--cyan:#5b8fd9;--muted:#756b7f}
+body{background:radial-gradient(circle at 12% 8%,#ffe3a8 0 9%,transparent 10%),radial-gradient(circle at 88% 18%,#d9f3ff 0 11%,transparent 12%),#fff4dc;color:#3e3450;font-family:"Trebuchet MS",Arial,sans-serif}
+header{background:#ffcf67;border-bottom:3px solid #493b59;box-shadow:0 4px 0 #493b59}
+.brand{color:#493b59;font-size:18px;letter-spacing:1px;text-shadow:1px 2px 0 #fff3c7}
+.live{color:#287b56;font-weight:800;background:#d8f5c9;border:2px solid #493b59;padding:7px 11px;border-radius:999px}
+.stat,.panel{background:#fffdf5;border:3px solid #493b59;border-radius:20px;box-shadow:0 5px 0 #493b59}
+.stat{padding:15px 17px}.stat small{color:#756b7f;font-weight:700}.stat strong{color:#5687d3}
+.layout{gap:18px}.stage{border:3px solid #493b59;border-radius:24px;background:linear-gradient(180deg,#b8e8ff,#e5f8ff 62%,#c9edb7);box-shadow:0 6px 0 #493b59}
+.stage-head h2{color:#3e3450;font-weight:900}.stage-head p{color:#625a70;font-weight:700}
+.hint{background:#fffdf0;color:#493b59;border:2px solid #493b59;border-radius:999px;font-weight:700}
+.side{padding:18px}.side h3{color:#5687d3;font-weight:900}
+.floor-btn{background:#e8f3ff;border:2px solid #493b59;color:#3e3450;border-radius:14px;box-shadow:0 3px 0 #493b59;transition:transform .15s,background .15s}
+.floor-btn:hover,.floor-btn.active{border-color:#493b59;background:#ffe19a;transform:translateY(-2px)}
+.floor-btn span{color:#756b7f}.info,.chatbox{background:#fff7e5;border:2px solid #493b59;border-radius:16px}
+.info p{color:#625a70}.legend span{color:#625a70;font-weight:700}
+.actions button{background:#9ed8ff;border:2px solid #493b59;border-radius:12px;color:#3e3450;font-weight:800;box-shadow:0 3px 0 #493b59}
+.actions button:hover{background:#ffdb82;transform:translateY(-1px)}
+.chatbox h3{color:#5687d3}.chat-note{color:#756b7f}
+.chat-msg{background:#dff0ff;color:#3e3450;border:2px solid #493b59;border-radius:14px;font-weight:600}
+.chat-msg.me{background:#ffe19a}
+.chat-row input{background:#fff;border:2px solid #493b59;border-radius:12px;color:#3e3450}
+.chat-row button{background:#ffbd59;border:2px solid #493b59;color:#3e3450;border-radius:12px;font-weight:900}
+button{font-family:inherit}
+@media(max-width:520px){.brand{font-size:14px}.live{padding:5px 8px}}
+
 </style>
 </head>
 <body>
@@ -35,9 +62,9 @@ header{height:72px;padding:0 26px;display:flex;align-items:center;justify-conten
 </section>
 <main class="layout">
 <section class="stage">
-<div class="stage-head"><h2>3D Office Building</h2><p>Five-level glass headquarters · Select a floor or click an AI employee</p></div>
+<div class="stage-head"><h2>3D Office Building</h2><p>A happy little AI town · Pick a floor and meet the team</p></div>
 <canvas id="view"></canvas>
-<div class="hint">Drag to rotate · Scroll to zoom · Click a robot to inspect · Double-click to focus</div>
+<div class="hint">Drag to explore · Scroll to zoom · Click an employee to say hello</div>
 </section>
 <aside class="panel side">
 <h3>🏢 BUILDING DIRECTORY</h3>
