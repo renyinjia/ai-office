@@ -72,6 +72,9 @@ export async function sendRuntimeChat(input: {
 }) {
   const agent = agents.find((item) => item.id === input.agentId);
   if (!agent) throw new Error("That AI employee was not found.");
+  const history = input.history.at(-1)?.role === "user" && input.history.at(-1)?.content === input.message
+    ? input.history.slice(0, -1)
+    : input.history;
 
   if (getRuntimeMode() === "direct-http") {
     const payload = await runtimeFetch("/v1/chat/completions", {
@@ -81,7 +84,7 @@ export async function sendRuntimeChat(input: {
         model: process.env.AI_RUNTIME_MODEL || "default",
         messages: [
           { role: "system", content: agent.systemPrompt },
-          ...input.history,
+          ...history,
           { role: "user", content: input.message }
         ]
       }),
