@@ -39,7 +39,7 @@ If direct HTTP mode is not selected, set `AI_BASE_URL`, `AI_API_KEY`, and `AI_MO
 | `/api/runtime/state` | GET | Office presence and assignment snapshot |
 | `/api/chat` | POST | Send a message to a selected employee |
 
-## Agent configuration
+## Internal collaboration layer\n\n`GET /api/tasks` lists task records. `POST /api/tasks` creates an assignment with a validated local agent owner. `PATCH /api/tasks` updates status or hands a task to another specialist. Each task records a small event history for creation, start, completion, blocking, and handoff. The current implementation stores records in process memory (shared across hot reloads in one process), so records reset on restart and are not shared across serverless instances. Add a durable shared database before multi-instance production deployment. Handoffs are currently explicit ownership changes; they do not invoke another model or execute external tools.\n\n## Agent configuration
 
 The starter local registry and role prompts live in `lib/agents.ts`. The direct runtime may return its own registry/state payloads. Treat remote runtime data as untrusted: validate it before rendering or acting on it.
 
@@ -48,7 +48,7 @@ The starter local registry and role prompts live in `lib/agents.ts`. The direct 
 - Keep runtime URLs and tokens in server-only environment variables.
 - Use HTTPS when connecting to a remote runtime.
 - Restrict runtime network access to trusted services; do not accept runtime URLs from browser input.
-- Before enabling tools, handoffs, or external side effects, add explicit permissions, human approval, audit events, timeouts, and capability negotiation.
+- Before enabling autonomous agent execution or external side effects, add explicit permissions, human approval, durable audit events, timeouts, and capability negotiation. The current task board only tracks internal assignments and manual handoffs.
 - The initial chat adapter is text-only; it does not execute tools or perform external actions.
 
 ## Compatibility note
