@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { ArrowRightLeft, Check, Circle, Clock3, Plus, RefreshCw } from "lucide-react";
 import { agents } from "@/lib/agents";
 
@@ -25,7 +25,7 @@ export default function TaskBoard() {
 
   useEffect(() => { void refresh().catch((err) => setError(err.message)); }, [refresh]);
 
-  async function create(event: React.FormEvent) {
+  async function create(event: FormEvent) {
     event.preventDefault();
     if (!title.trim() || busy) return;
     setBusy(true); setError("");
