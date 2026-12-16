@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS AI Office</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080d19;color:#fff;font-family:Arial,sans-serif}
+header{padding:20px 30px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #26344b;background:#101a2c}
+header h2{margin:0;color:#60d9ff}header span{color:#7ef5b5;font-size:13px}
+.dashboard{display:flex;gap:15px;padding:18px 25px}.stat{flex:1;padding:15px;background:#142139;border:1px solid #263d5b;border-radius:12px}.stat small{color:#8ba3c3}.stat h2{margin:8px 0 0;color:#62dfff}
+.main{display:grid;grid-template-columns:1fr 280px;gap:20px;padding:0 25px 25px}
+.office-wrapper{background:radial-gradient(ellipse,#182c48,#0a1222 75%);border:1px solid #263d5b;border-radius:18px;min-height:650px;overflow:hidden;position:relative;perspective:1200px}
+.office-title{padding:18px 20px}.office-title h2{margin:0 0 5px}.office-title p{color:#829ab9;font-size:12px}
+.scene{height:540px;display:flex;justify-content:center;align-items:center;perspective:1000px}
+.floor{width:780px;height:470px;position:relative;transform:rotateX(53deg) rotateZ(-27deg);transform-style:preserve-3d;background:linear-gradient(90deg,transparent 49%,#29405a 50%,transparent 51%),linear-gradient(transparent 49%,#29405a 50%,transparent 51%),#15263c;background-size:55px 55px;border:5px solid #46617e;box-shadow:0 40px 80px #000b}
+.wall{position:absolute;background:#304a66;opacity:.75;transform-style:preserve-3d}.wall.back{width:780px;height:35px;top:-35px;left:0;transform:rotateX(90deg);transform-origin:bottom}.wall.left{width:35px;height:470px;top:0;left:-35px;transform:rotateY(-90deg);transform-origin:right}
+.department{position:absolute;width:350px;height:175px;background:rgba(30,54,80,.6);border:2px solid var(--color);border-radius:8px;transform:translateZ(2px)}
+.department h3{position:absolute;top:5px;left:12px;font-size:13px;color:var(--color);transform:translateZ(3px)}
+.research{--color:#52c8ff;top:15px;left:20px}.development{--color:#b78aff;top:15px;right:20px}.marketing{--color:#ffb95d;bottom:15px;left:20px}.operations{--color:#64e7ad;bottom:15px;right:20px}
+.manager-area{position:absolute;width:150px;height:100px;left:calc(50% - 75px);top:calc(50% - 50px);border:2px solid #ffd36c;background:rgba(109,83,29,.4);display:flex;justify-content:center;align-items:center;flex-direction:column;transform:translateZ(12px);border-radius:8px}
+.manager-area strong{color:#ffd36c;font-size:12px}.manager-area small{color:#ffe8a9;font-size:10px}
+.agent{position:absolute;width:65px;height:75px;cursor:pointer;transform:translateZ(14px);transition:.25s;text-align:center;z-index:4}.agent:hover{transform:translateZ(35px) scale(1.15);z-index:10}
+.avatar{width:35px;height:35px;border-radius:50%;background:linear-gradient(135deg,#70dfff,#5268b5);border:2px solid white;margin:auto;display:flex;justify-content:center;align-items:center;font-size:18px;box-shadow:0 0 15px #51caff66}
+.agent .name{font-size:9px;margin-top:5px;white-space:nowrap;background:#0b1525;padding:3px 5px;border-radius:4px}.agent .status{width:7px;height:7px;border-radius:50%;background:#54ee9b;position:absolute;right:8px;top:0;box-shadow:0 0 8px #54ee9b}
+.desk{position:absolute;width:45px;height:28px;background:#435b76;border:2px solid #829bb6;transform:translateZ(7px);border-radius:3px}.computer{width:17px;height:12px;background:#72dfff;border:2px solid #d2f6ff;position:absolute;left:13px;top:-9px;box-shadow:0 0 8px #72dfff}
+.panel{background:#111e33;border:1px solid #293d59;padding:20px;border-radius:15px;height:fit-content}.panel h3{margin-top:0;color:#65dfff}.dept-list{display:flex;flex-direction:column;gap:10px}.dept{background:#192a43;border-radius:9px;padding:12px;border-left:3px solid var(--color)}.dept strong{font-size:13px}.dept p{font-size:11px;color:#91a8c4;margin:5px 0 0}
+#agentInfo{margin-top:20px;padding:15px;border:1px solid #354b68;border-radius:10px;background:#0b1729;min-height:145px}#agentInfo p{font-size:12px;color:#a9bad0;line-height:1.6}
+button{background:#1d8fcb;color:white;border:0;padding:9px 15px;border-radius:7px;cursor:pointer;margin-top:10px}
+@media(max-width:900px){.main{grid-template-columns:1fr}.office-wrapper{min-height:550px}.floor{transform:scale(.65) rotateX(53deg) rotateZ(-27deg)}.scene{height:430px}.dashboard{flex-wrap:wrap}.stat{min-width:40%}}
+</style>
+</head>
+<body>
+<header><h2>✦ NEXUS AI OFFICE</h2><span>● ALL SYSTEMS OPERATIONAL</span></header>
+<section class="dashboard">
+<div class="stat"><small>Total AI Agents</small><h2>13</h2></div><div class="stat"><small>Departments</small><h2>04</h2></div><div class="stat"><small>Active Agents</small><h2 id="active">13</h2></div><div class="stat"><small>Tasks Completed</small><h2 id="tasks">248</h2></div>
+</section>
+<div class="main"><div class="office-wrapper"><div class="office-title"><h2>3D Office Environment</h2><p>Click any AI agent to inspect their profile and responsibilities.</p></div>
+<div class="scene"><div class="floor"><div class="wall back"></div><div class="wall left"></div>
+<div class="department research"><h3>01 / RESEARCH</h3></div><div class="department development"><h3>02 / DEVELOPMENT</h3></div><div class="department marketing"><h3>03 / MARKETING</h3></div><div class="department operations"><h3>04 / OPERATIONS</h3></div>
+<div class="manager-area"><div style="font-size:25px">👔</div><strong>AI MANAGER</strong><small>COMMAND CENTER</small></div><div id="agents"></div></div></div></div>
+<aside class="panel"><h3>🏢 Departments</h3><div class="dept-list">
+<div class="dept" style="--color:#52c8ff"><strong>🔬 Research</strong><p>3 AI agents · Analysis & Intelligence</p></div>
+<div class="dept" style="--color:#b78aff"><strong>💻 Development</strong><p>3 AI agents · Coding & Engineering</p></div>
+<div class="dept" style="--color:#ffb95d"><strong>📢 Marketing</strong><p>3 AI agents · Content & Growth</p></div>
+<div class="dept" style="--color:#64e7ad"><strong>⚙️ Operations</strong><p>3 AI agents · Workflow & Support</p></div></div>
+<div id="agentInfo"><h3>👔 AI Manager</h3><p>Oversees all four departments, distributes tasks, monitors agent performance and coordinates the entire AI workforce.</p><p>Status: 🟢 Online</p></div><button onclick="showManager()">View Manager</button></aside></div>
+<script>
+const departments=[
+{name:"Research",x:20,y:15,agents:[["R-01","Research Analyst","Collects information and conducts research."],["R-02","Data Analyst","Analyzes data and generates insights."],["R-03","Market Intelligence","Studies competitors and market trends."]]},
+{name:"Development",x:420,y:15,agents:[["D-01","Frontend Developer","Builds interfaces and user experiences."],["D-02","Backend Developer","Develops APIs and backend systems."],["D-03","QA Engineer","Tests software and identifies issues."]]},
+{name:"Marketing",x:20,y:300,agents:[["M-01","Content Creator","Creates marketing content and articles."],["M-02","SEO Specialist","Optimizes search engine visibility."],["M-03","Social Media Agent","Manages social media strategies."]]},
+{name:"Operations",x:420,y:300,agents:[["O-01","Project Coordinator","Coordinates tasks and deadlines."],["O-02","Customer Support","Handles customer questions."],["O-03","Automation Agent","Manages automated workflows."]]}
+];
+const container=document.getElementById("agents");
+departments.forEach(dept=>dept.agents.forEach((agent,i)=>{
+const x=dept.x+65+(i%3)*105,y=dept.y+65+Math.floor(i/3)*90;
+const desk=document.createElement("div");desk.className="desk";desk.style.left=x+"px";desk.style.top=y+"px";desk.innerHTML='<div class="computer"></div>';container.appendChild(desk);
+const el=document.createElement("div");el.className="agent";el.style.left=(x-10)+"px";el.style.top=(y+35)+"px";el.innerHTML=`<div class="status"></div><div class="avatar">🤖</div><div class="name">${agent[0]}</div>`;el.onclick=()=>showAgent(agent,dept.name);container.appendChild(el);
+}));
+function showAgent(a,d){document.getElementById("agentInfo").innerHTML=`<h3>🤖 ${a[0]}</h3><strong>${a[1]}</strong><p>Department: ${d}</p><p>${a[2]}</p><p>Status: 🟢 Working</p>`}
+function showManager(){document.getElementById("agentInfo").innerHTML='<h3>👔 AI Manager</h3><strong>Chief AI Officer</strong><p>Responsible for managing 12 subagents across 4 departments.</p><p>Responsibilities: Task assignment, workflow coordination, reporting and performance monitoring.</p><p>Status: 🟢 Online</p>'}
+setInterval(()=>{const t=document.getElementById("tasks");t.textContent=Number(t.textContent)+Math.floor(Math.random()*2)},5000);
+</script>
+</body></html>
