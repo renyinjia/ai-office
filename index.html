@@ -3,63 +3,163 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXUS AI Office</title>
+<title>NEXUS AI Office — 3D Headquarters</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#080d19;color:#fff;font-family:Arial,sans-serif}
-header{padding:20px 30px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #26344b;background:#101a2c}
-header h2{margin:0;color:#60d9ff}header span{color:#7ef5b5;font-size:13px}
-.dashboard{display:flex;gap:15px;padding:18px 25px}.stat{flex:1;padding:15px;background:#142139;border:1px solid #263d5b;border-radius:12px}.stat small{color:#8ba3c3}.stat h2{margin:8px 0 0;color:#62dfff}
-.main{display:grid;grid-template-columns:1fr 280px;gap:20px;padding:0 25px 25px}
-.office-wrapper{background:radial-gradient(ellipse,#182c48,#0a1222 75%);border:1px solid #263d5b;border-radius:18px;min-height:650px;overflow:hidden;position:relative;perspective:1200px}
-.office-title{padding:18px 20px}.office-title h2{margin:0 0 5px}.office-title p{color:#829ab9;font-size:12px}
-.scene{height:540px;display:flex;justify-content:center;align-items:center;perspective:1000px}
-.floor{width:780px;height:470px;position:relative;transform:rotateX(53deg) rotateZ(-27deg);transform-style:preserve-3d;background:linear-gradient(90deg,transparent 49%,#29405a 50%,transparent 51%),linear-gradient(transparent 49%,#29405a 50%,transparent 51%),#15263c;background-size:55px 55px;border:5px solid #46617e;box-shadow:0 40px 80px #000b}
-.wall{position:absolute;background:#304a66;opacity:.75;transform-style:preserve-3d}.wall.back{width:780px;height:35px;top:-35px;left:0;transform:rotateX(90deg);transform-origin:bottom}.wall.left{width:35px;height:470px;top:0;left:-35px;transform:rotateY(-90deg);transform-origin:right}
-.department{position:absolute;width:350px;height:175px;background:rgba(30,54,80,.6);border:2px solid var(--color);border-radius:8px;transform:translateZ(2px)}
-.department h3{position:absolute;top:5px;left:12px;font-size:13px;color:var(--color);transform:translateZ(3px)}
-.research{--color:#52c8ff;top:15px;left:20px}.development{--color:#b78aff;top:15px;right:20px}.marketing{--color:#ffb95d;bottom:15px;left:20px}.operations{--color:#64e7ad;bottom:15px;right:20px}
-.manager-area{position:absolute;width:150px;height:100px;left:calc(50% - 75px);top:calc(50% - 50px);border:2px solid #ffd36c;background:rgba(109,83,29,.4);display:flex;justify-content:center;align-items:center;flex-direction:column;transform:translateZ(12px);border-radius:8px}
-.manager-area strong{color:#ffd36c;font-size:12px}.manager-area small{color:#ffe8a9;font-size:10px}
-.agent{position:absolute;width:65px;height:75px;cursor:pointer;transform:translateZ(14px);transition:.25s;text-align:center;z-index:4}.agent:hover{transform:translateZ(35px) scale(1.15);z-index:10}
-.avatar{width:35px;height:35px;border-radius:50%;background:linear-gradient(135deg,#70dfff,#5268b5);border:2px solid white;margin:auto;display:flex;justify-content:center;align-items:center;font-size:18px;box-shadow:0 0 15px #51caff66}
-.agent .name{font-size:9px;margin-top:5px;white-space:nowrap;background:#0b1525;padding:3px 5px;border-radius:4px}.agent .status{width:7px;height:7px;border-radius:50%;background:#54ee9b;position:absolute;right:8px;top:0;box-shadow:0 0 8px #54ee9b}
-.desk{position:absolute;width:45px;height:28px;background:#435b76;border:2px solid #829bb6;transform:translateZ(7px);border-radius:3px}.computer{width:17px;height:12px;background:#72dfff;border:2px solid #d2f6ff;position:absolute;left:13px;top:-9px;box-shadow:0 0 8px #72dfff}
-.panel{background:#111e33;border:1px solid #293d59;padding:20px;border-radius:15px;height:fit-content}.panel h3{margin-top:0;color:#65dfff}.dept-list{display:flex;flex-direction:column;gap:10px}.dept{background:#192a43;border-radius:9px;padding:12px;border-left:3px solid var(--color)}.dept strong{font-size:13px}.dept p{font-size:11px;color:#91a8c4;margin:5px 0 0}
-#agentInfo{margin-top:20px;padding:15px;border:1px solid #354b68;border-radius:10px;background:#0b1729;min-height:145px}#agentInfo p{font-size:12px;color:#a9bad0;line-height:1.6}
-button{background:#1d8fcb;color:white;border:0;padding:9px 15px;border-radius:7px;cursor:pointer;margin-top:10px}
-@media(max-width:900px){.main{grid-template-columns:1fr}.office-wrapper{min-height:550px}.floor{transform:scale(.65) rotateX(53deg) rotateZ(-27deg)}.scene{height:430px}.dashboard{flex-wrap:wrap}.stat{min-width:40%}}
+:root{--bg:#07111f;--panel:#101f33;--line:#263e59;--cyan:#62dfff;--muted:#8da6c3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#edf7ff;font-family:Inter,Arial,sans-serif}
+header{height:72px;padding:0 26px;display:flex;align-items:center;justify-content:space-between;background:#0c192a;border-bottom:1px solid var(--line)}
+.brand{font-weight:800;letter-spacing:2px;color:var(--cyan)}.live{font-size:12px;color:#75edb1}
+.dashboard{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:16px 22px}.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px}.stat{padding:13px 16px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;color:var(--cyan);margin-top:5px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;padding:0 22px 22px}.stage{height:calc(100vh - 190px);min-height:590px;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:radial-gradient(ellipse at 50% 42%,#183454 0,#0a192b 56%,#07111f 100%)}
+.stage-head{position:absolute;z-index:2;top:17px;left:20px;pointer-events:none}.stage-head h2{margin:0 0 5px;font-size:18px}.stage-head p{margin:0;color:var(--muted);font-size:12px}
+#view{width:100%;height:100%;display:block}.hint{position:absolute;bottom:14px;left:18px;color:#9db2ca;font-size:11px;background:#07111fc9;padding:8px 11px;border:1px solid #28415c;border-radius:8px}
+.side{padding:18px;height:fit-content}.side h3{margin:0 0 14px;color:var(--cyan);font-size:15px}.floors{display:grid;gap:8px}.floor-btn{width:100%;text-align:left;background:#172b43;border:1px solid #29425e;color:#e8f5ff;padding:10px 12px;border-radius:9px;cursor:pointer}.floor-btn:hover,.floor-btn.active{border-color:var(--cyan);background:#1c3855}.floor-btn b{display:block;font-size:12px}.floor-btn span{font-size:10px;color:#9db3cc}.info{margin-top:16px;padding:14px;background:#091726;border:1px solid #29425e;border-radius:10px;min-height:170px}.info h3{margin:0 0 8px}.info p{font-size:12px;color:#a9bdd2;line-height:1.6;margin:7px 0}.legend{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}.legend span{font-size:10px;color:#a9bdd2}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}
+.actions{display:flex;gap:8px;margin-top:13px}.actions button{flex:1;border:1px solid #315575;border-radius:8px;padding:9px;background:#173b5b;color:#eaf8ff;cursor:pointer}.actions button:hover{background:#205277}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.stage{height:65vh;min-height:450px}.dashboard{grid-template-columns:repeat(2,1fr)}.side{order:2}}@media(max-width:520px){header{padding:0 15px}.dashboard{padding:12px}.layout{padding:0 12px 15px}.stage{min-height:420px}.live{font-size:10px}}
 </style>
 </head>
 <body>
-<header><h2>✦ NEXUS AI OFFICE</h2><span>● ALL SYSTEMS OPERATIONAL</span></header>
+<header><div class="brand">✦ NEXUS AI HEADQUARTERS</div><div class="live">● ALL SYSTEMS OPERATIONAL</div></header>
 <section class="dashboard">
-<div class="stat"><small>Total AI Agents</small><h2>13</h2></div><div class="stat"><small>Departments</small><h2>04</h2></div><div class="stat"><small>Active Agents</small><h2 id="active">13</h2></div><div class="stat"><small>Tasks Completed</small><h2 id="tasks">248</h2></div>
+<div class="stat"><small>Total AI Workforce</small><strong>13</strong></div>
+<div class="stat"><small>Departments</small><strong>04</strong></div>
+<div class="stat"><small>Active Agents</small><strong id="active">12</strong></div>
+<div class="stat"><small>Tasks Completed</small><strong id="tasks">248</strong></div>
 </section>
-<div class="main"><div class="office-wrapper"><div class="office-title"><h2>3D Office Environment</h2><p>Click any AI agent to inspect their profile and responsibilities.</p></div>
-<div class="scene"><div class="floor"><div class="wall back"></div><div class="wall left"></div>
-<div class="department research"><h3>01 / RESEARCH</h3></div><div class="department development"><h3>02 / DEVELOPMENT</h3></div><div class="department marketing"><h3>03 / MARKETING</h3></div><div class="department operations"><h3>04 / OPERATIONS</h3></div>
-<div class="manager-area"><div style="font-size:25px">👔</div><strong>AI MANAGER</strong><small>COMMAND CENTER</small></div><div id="agents"></div></div></div></div>
-<aside class="panel"><h3>🏢 Departments</h3><div class="dept-list">
-<div class="dept" style="--color:#52c8ff"><strong>🔬 Research</strong><p>3 AI agents · Analysis & Intelligence</p></div>
-<div class="dept" style="--color:#b78aff"><strong>💻 Development</strong><p>3 AI agents · Coding & Engineering</p></div>
-<div class="dept" style="--color:#ffb95d"><strong>📢 Marketing</strong><p>3 AI agents · Content & Growth</p></div>
-<div class="dept" style="--color:#64e7ad"><strong>⚙️ Operations</strong><p>3 AI agents · Workflow & Support</p></div></div>
-<div id="agentInfo"><h3>👔 AI Manager</h3><p>Oversees all four departments, distributes tasks, monitors agent performance and coordinates the entire AI workforce.</p><p>Status: 🟢 Online</p></div><button onclick="showManager()">View Manager</button></aside></div>
-<script>
-const departments=[
-{name:"Research",x:20,y:15,agents:[["R-01","Research Analyst","Collects information and conducts research."],["R-02","Data Analyst","Analyzes data and generates insights."],["R-03","Market Intelligence","Studies competitors and market trends."]]},
-{name:"Development",x:420,y:15,agents:[["D-01","Frontend Developer","Builds interfaces and user experiences."],["D-02","Backend Developer","Develops APIs and backend systems."],["D-03","QA Engineer","Tests software and identifies issues."]]},
-{name:"Marketing",x:20,y:300,agents:[["M-01","Content Creator","Creates marketing content and articles."],["M-02","SEO Specialist","Optimizes search engine visibility."],["M-03","Social Media Agent","Manages social media strategies."]]},
-{name:"Operations",x:420,y:300,agents:[["O-01","Project Coordinator","Coordinates tasks and deadlines."],["O-02","Customer Support","Handles customer questions."],["O-03","Automation Agent","Manages automated workflows."]]}
+<main class="layout">
+<section class="stage">
+<div class="stage-head"><h2>3D Office Building</h2><p>Five-level glass headquarters · Select a floor or click an AI robot</p></div>
+<canvas id="view"></canvas>
+<div class="hint">Drag to rotate · Scroll to zoom · Click a robot to inspect · Double-click to focus</div>
+</section>
+<aside class="panel side">
+<h3>🏢 BUILDING DIRECTORY</h3>
+<div class="floors" id="floorList">
+<button class="floor-btn active" data-floor="0"><b>GROUND · COMMAND</b><span>AI Manager · Main lobby</span></button>
+<button class="floor-btn" data-floor="1"><b>LEVEL 01 · RESEARCH</b><span>3 agents · Intelligence & analysis</span></button>
+<button class="floor-btn" data-floor="2"><b>LEVEL 02 · DEVELOPMENT</b><span>3 agents · Software engineering</span></button>
+<button class="floor-btn" data-floor="3"><b>LEVEL 03 · MARKETING</b><span>3 agents · Content & growth</span></button>
+<button class="floor-btn" data-floor="4"><b>LEVEL 04 · OPERATIONS</b><span>3 agents · Workflow & support</span></button>
+</div>
+<div class="info" id="info"><h3>👔 AI Manager</h3><p><b>Chief AI Officer</b></p><p>Oversees all four departments, assigns work and coordinates the 12 specialist agents throughout the building.</p><p>Status: <span style="color:#75edb1">● Online</span></p></div>
+<div class="legend"><span><i class="dot" style="background:#56cfff"></i>Research</span><span><i class="dot" style="background:#b18aff"></i>Development</span><span><i class="dot" style="background:#ffb85c"></i>Marketing</span><span><i class="dot" style="background:#65e6ad"></i>Operations</span></div>
+<div class="actions"><button id="reset">Reset view</button><button id="explode">Show floors</button></div>
+</aside>
+</main>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+
+const canvas=document.querySelector('#view');
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x0a192b);scene.fog=new THREE.Fog(0x0a192b,24,48);
+const camera=new THREE.PerspectiveCamera(38,1,.1,100);camera.position.set(15,13,19);
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;
+const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,5,0);controls.enableDamping=true;controls.minDistance=9;controls.maxDistance=32;controls.maxPolarAngle=Math.PI*.49;
+scene.add(new THREE.HemisphereLight(0xb9e4ff,0x26334a,2));
+const key=new THREE.DirectionalLight(0xffffff,3);key.position.set(8,18,12);key.castShadow=true;key.shadow.mapSize.set(2048,2048);scene.add(key);
+const fill=new THREE.PointLight(0x36aaff,45,30);fill.position.set(-9,9,5);scene.add(fill);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0x0b1725,roughness:.9}));ground.rotation.x=-Math.PI/2;ground.position.y=-.15;ground.receiveShadow=true;scene.add(ground);
+const grid=new THREE.GridHelper(60,60,0x25425f,0x152b42);grid.position.y=-.13;scene.add(grid);
+const building=new THREE.Group();scene.add(building);
+const mats={frame:new THREE.MeshStandardMaterial({color:0x819bb5,metalness:.65,roughness:.3}),glass:new THREE.MeshPhysicalMaterial({color:0x4ca9d5,metalness:.25,roughness:.12,transparent:true,opacity:.13,side:THREE.DoubleSide,depthWrite:false}),floor:new THREE.MeshStandardMaterial({color:0x20364d,metalness:.25,roughness:.65}),trim:new THREE.MeshStandardMaterial({color:0x4d7698,metalness:.7,roughness:.25}),white:new THREE.MeshStandardMaterial({color:0xdcecff,roughness:.5}),desk:new THREE.MeshStandardMaterial({color:0x526d87,roughness:.65})};
+const levelH=2.35,baseY=.3,W=8.5,D=7.2;
+function box(parent,w,h,d,mat,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
+function line(parent,a,b,r,mat){const dir=new THREE.Vector3().subVectors(b,a);const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,dir.length(),8),mat);m.position.copy(a).add(b).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.normalize());parent.add(m);return m}
+// Raised foundation and five visible storeys.
+box(building,9,.38,7.7,mats.trim,0,0,0);
+const floorGroups=[];
+const dept=[
+{name:'AI MANAGER',color:0xffd36b,agents:[]},
+{name:'RESEARCH',color:0x56cfff,agents:[['R-01','Research Analyst','Collects information and conducts research.'],['R-02','Data Analyst','Analyzes data and generates insights.'],['R-03','Market Intelligence','Studies competitors and market trends.']]},
+{name:'DEVELOPMENT',color:0xb18aff,agents:[['D-01','Frontend Developer','Builds interfaces and user experiences.'],['D-02','Backend Developer','Develops APIs and backend systems.'],['D-03','QA Engineer','Tests software and identifies issues.']]},
+{name:'MARKETING',color:0xffb85c,agents:[['M-01','Content Creator','Creates marketing content and articles.'],['M-02','SEO Specialist','Optimizes search visibility.'],['M-03','Social Media Agent','Plans social media campaigns.']]},
+{name:'OPERATIONS',color:0x65e6ad,agents:[['O-01','Project Coordinator','Coordinates tasks and deadlines.'],['O-02','Customer Support','Handles customer questions.'],['O-03','Automation Agent','Manages automated workflows.']]}
 ];
-const container=document.getElementById("agents");
-departments.forEach(dept=>dept.agents.forEach((agent,i)=>{
-const x=dept.x+65+(i%3)*105,y=dept.y+65+Math.floor(i/3)*90;
-const desk=document.createElement("div");desk.className="desk";desk.style.left=x+"px";desk.style.top=y+"px";desk.innerHTML='<div class="computer"></div>';container.appendChild(desk);
-const el=document.createElement("div");el.className="agent";el.style.left=(x-10)+"px";el.style.top=(y+35)+"px";el.innerHTML=`<div class="status"></div><div class="avatar">🤖</div><div class="name">${agent[0]}</div>`;el.onclick=()=>showAgent(agent,dept.name);container.appendChild(el);
-}));
-function showAgent(a,d){document.getElementById("agentInfo").innerHTML=`<h3>🤖 ${a[0]}</h3><strong>${a[1]}</strong><p>Department: ${d}</p><p>${a[2]}</p><p>Status: 🟢 Working</p>`}
-function showManager(){document.getElementById("agentInfo").innerHTML='<h3>👔 AI Manager</h3><strong>Chief AI Officer</strong><p>Responsible for managing 12 subagents across 4 departments.</p><p>Responsibilities: Task assignment, workflow coordination, reporting and performance monitoring.</p><p>Status: 🟢 Online</p>'}
-setInterval(()=>{const t=document.getElementById("tasks");t.textContent=Number(t.textContent)+Math.floor(Math.random()*2)},5000);
+const clickable=[];const floorMeshes=[];
+dept.forEach((dep,i)=>{
+ const y=baseY+i*levelH;const g=new THREE.Group();g.position.y=y;building.add(g);floorGroups.push(g);
+ box(g,W,.16,D,mats.floor,0,0,0);
+ // Floor edge bands and corner structural columns.
+ for(const x of [-W/2,W/2])for(const z of [-D/2,D/2])box(g,.18,levelH,.18,mats.frame,x,levelH/2,z);
+ for(const x of [-W/2,W/2])box(g,.12,.1,D,mats.trim,x,levelH-.1,0);
+ // Transparent outer glazing, open at the front for a cutaway view.
+ box(g,W-.25,levelH-.22,.07,mats.glass,0,levelH/2,-D/2+.05);
+ box(g,.07,levelH-.22,D-.15,mats.glass,-W/2+.05,levelH/2,0);
+ box(g,.07,levelH-.22,D-.15,mats.glass,W/2-.05,levelH/2,0);
+ // Rear window mullions.
+ for(let x=-3.6;x<=3.61;x+=1.2)box(g,.045,levelH-.2,.1,mats.trim,x,levelH/2,-D/2+.08);
+ // Interior partition wall and room sign.
+ box(g, .1,1.2,2.4,new THREE.MeshStandardMaterial({color:dep.color,transparent:true,opacity:.18}),-1.55,.62,-.4);
+ const sign=box(g,2.7,.48,.1,new THREE.MeshStandardMaterial({color:0x10243a,emissive:dep.color,emissiveIntensity:.12}),0,levelH-.38,-D/2+.18);
+ const labelCanvas=document.createElement('canvas');labelCanvas.width=512;labelCanvas.height=96;const ctx=labelCanvas.getContext('2d');ctx.fillStyle='#0c1d30';ctx.fillRect(0,0,512,96);ctx.fillStyle='#'+dep.color.toString(16).padStart(6,'0');ctx.font='bold 42px Arial';ctx.textAlign='center';ctx.fillText(dep.name,256,63);const tex=new THREE.CanvasTexture(labelCanvas);const label=new THREE.Mesh(new THREE.PlaneGeometry(2.5,.46),new THREE.MeshBasicMaterial({map:tex,transparent:true}));label.position.set(0,levelH-.37,-D/2+.12);g.add(label);
+ // Office desks and little glowing monitors.
+ if(i===0){
+   box(g,2.5,.12,1.25,mats.desk,0,.78,0);box(g,.09,.75,.09,mats.trim,-.9,.38,0);box(g,.09,.75,.09,mats.trim,.9,.38,0);
+   const monitor=box(g,.85,.52,.09,new THREE.MeshStandardMaterial({color:0x143c58,emissive:0x2bbcff,emissiveIntensity:.8}),0,1.14,-.28);
+   const manager=makeRobot(0xffd36b,true);manager.position.set(0,.15,1.05);g.add(manager);manager.userData={kind:'manager',id:'AI MANAGER',role:'Chief AI Officer',desc:'Oversees all four departments and coordinates the 12 specialist agents.'};clickable.push(manager);
+ }else{
+   const positions=[[-2.45,.65,.5],[0,.65,.5],[2.45,.65,.5]];
+   dep.agents.forEach((a,j)=>{
+    const [x,_,z]=positions[j];box(g,1.12,.12,.72,mats.desk,x,.72,z);
+    box(g,.55,.38,.055,new THREE.MeshStandardMaterial({color:0x123d58,emissive:dep.color,emissiveIntensity:.75}),x,.98,z-.2);
+    const robot=makeRobot(dep.color,false);robot.position.set(x,.13,z+.82);robot.userData={kind:'agent',id:a[0],role:a[1],desc:a[2],department:dep.name};g.add(robot);clickable.push(robot);
+   });
+ }
+ // Small lights along the facade.
+ const glow=new THREE.MeshStandardMaterial({color:dep.color,emissive:dep.color,emissiveIntensity:1.1});
+ for(let x=-3.2;x<=3.21;x+=1.6)box(g,.12,.08,.12,glow,x,levelH-.06,D/2-.18);
+ // Storey slab is clickable as a floor target.
+ const hit=box(g,W,.03,D,new THREE.MeshBasicMaterial({transparent:true,opacity:0,side:THREE.DoubleSide}),0,.1,0);hit.userData.floor=i;floorMeshes.push(hit);
+});
+// roof cap, rooftop rails and antenna.
+const roofY=baseY+5*levelH;box(building,W+.35,.22,D+.35,mats.trim,0,roofY,0);
+for(const x of [-4.3,4.3])box(building,.08,.8,D+.2,mats.frame,x,roofY+.48,0);
+for(const z of [-3.7,3.7])box(building,W+.2,.8,.08,mats.frame,0,roofY+.48,z);
+box(building,.55,1.3,.55,mats.trim,2.9,roofY+.7,-2.3);line(building,new THREE.Vector3(2.9,roofY+1.35,-2.3),new THREE.Vector3(2.9,roofY+2.2,-2.3),.035,new THREE.MeshStandardMaterial({color:0x62dfff,emissive:0x62dfff,emissiveIntensity:2}));
+function makeRobot(color,manager){
+ const root=new THREE.Group();const c=new THREE.Color(color);
+ const shell=new THREE.MeshStandardMaterial({color:manager?0xf2d58b:0xd8eaff,metalness:.5,roughness:.28});
+ const accent=new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:.8});
+ const head=new THREE.Mesh(new THREE.BoxGeometry(.42,.34,.34),shell);head.position.y=.72;head.castShadow=true;root.add(head);
+ const face=new THREE.Mesh(new THREE.BoxGeometry(.29,.13,.025),new THREE.MeshBasicMaterial({color:0x10263d}));face.position.set(0,.73,.177);root.add(face);
+ for(const x of [-.075,.075]){const eye=new THREE.Mesh(new THREE.SphereGeometry(.027,10,8),new THREE.MeshBasicMaterial({color:color}));eye.position.set(x,.74,.195);root.add(eye)}
+ const body=new THREE.Mesh(new THREE.BoxGeometry(.38,.42,.27),shell);body.position.y=.32;body.castShadow=true;root.add(body);
+ const chest=new THREE.Mesh(new THREE.BoxGeometry(.19,.09,.025),accent);chest.position.set(0,.36,.15);root.add(chest);
+ for(const x of [-.25,.25]){const arm=new THREE.Mesh(new THREE.BoxGeometry(.12,.36,.13),shell);arm.position.set(x,.34,0);arm.rotation.z=x>0?-.12:.12;root.add(arm)}
+ for(const x of [-.12,.12]){const leg=new THREE.Mesh(new THREE.BoxGeometry(.13,.25,.15),shell);leg.position.set(x,.03,0);root.add(leg)}
+ const halo=new THREE.Mesh(new THREE.TorusGeometry(.29,.018,6,32),accent);halo.position.y=1.03;halo.rotation.x=Math.PI/2;root.add(halo);
+ root.userData={kind:'robot'};return root;
+}
+// Side facade mullions and front-side glass panels are intentionally translucent to reveal rooms.
+for(let i=0;i<5;i++){
+ const y=baseY+i*levelH+levelH/2;
+ for(const x of [-4.25,4.25])line(building,new THREE.Vector3(x,y-.95,3.62),new THREE.Vector3(x,y+.95,3.62),.035,mats.trim);
+}
+const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();let selectedFloor=0;let exploded=false;
+function showInfo(data){
+ const el=document.querySelector('#info');
+ if(data.kind==='manager'){el.innerHTML='<h3>👔 AI Manager</h3><p><b>Chief AI Officer</b></p><p>'+data.desc+'</p><p>Status: <span style="color:#75edb1">● Online</span></p>';return}
+ el.innerHTML='<h3>🤖 '+data.id+'</h3><p><b>'+data.role+'</b></p><p>Department: '+data.department+'</p><p>'+data.desc+'</p><p>Status: <span style="color:#75edb1">● Working</span></p>';
+}
+function setFloor(i){
+ selectedFloor=i;document.querySelectorAll('.floor-btn').forEach(b=>b.classList.toggle('active',Number(b.dataset.floor)===i));
+ const g=floorGroups[i];const target=new THREE.Vector3(0,baseY+i*levelH+1.05,0);controls.target.lerp(target,.65);
+ if(i===0)showInfo({kind:'manager',desc:'Oversees all four departments and coordinates the 12 specialist agents.'});
+ else showInfo({kind:'agent',id:dept[i].name+' FLOOR',role:'Department overview',department:dept[i].name,desc:'Three specialist AI agents work together on '+dept[i].name.toLowerCase()+' tasks on this level.'});
+}
+document.querySelectorAll('.floor-btn').forEach(b=>b.addEventListener('click',()=>setFloor(Number(b.dataset.floor))));
+function pick(e){
+ const r=canvas.getBoundingClientRect();pointer.x=((e.clientX-r.left)/r.width)*2-1;pointer.y=-((e.clientY-r.top)/r.height)*2+1;raycaster.setFromCamera(pointer,camera);
+ const hits=raycaster.intersectObjects(clickable,true);
+ if(hits.length){let obj=hits[0].object;while(obj&&!obj.userData.id)obj=obj.parent;if(obj&&obj.userData.id){showInfo(obj.userData);const idx=dept.findIndex(d=>d.name===obj.userData.department);setFloor(obj.userData.kind==='manager'?0:idx);}}
+}
+canvas.addEventListener('click',pick);
+canvas.addEventListener('dblclick',e=>{const r=canvas.getBoundingClientRect();pointer.x=((e.clientX-r.left)/r.width)*2-1;pointer.y=-((e.clientY-r.top)/r.height)*2+1;raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(clickable,true);if(hits.length){let o=hits[0].object;while(o&&!o.userData.id)o=o.parent;if(o){const p=new THREE.Vector3();o.getWorldPosition(p);controls.target.copy(p);}}});
+document.querySelector('#reset').addEventListener('click',()=>{camera.position.set(15,13,19);controls.target.set(0,5,0);controls.update();});
+document.querySelector('#explode').addEventListener('click',()=>{exploded=!exploded;floorGroups.forEach((g,i)=>{g.position.y=baseY+i*levelH+(exploded?i*.72:0)});});
+function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}window.addEventListener('resize',resize);resize();
+function animate(){requestAnimationFrame(animate);controls.update();clickable.forEach((r,i)=>{r.position.y=(r.userData.kind==='manager'?.15:.13)+Math.sin(Date.now()*.0018+i)*.025});renderer.render(scene,camera)}animate();
+setInterval(()=>{const t=document.querySelector('#tasks');t.textContent=Number(t.textContent)+Math.floor(Math.random()*2)},5000);
 </script>
-</body></html>
+</body>
+</html>
