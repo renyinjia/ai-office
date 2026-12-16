@@ -35,7 +35,7 @@ header{height:72px;padding:0 26px;display:flex;align-items:center;justify-conten
 </section>
 <main class="layout">
 <section class="stage">
-<div class="stage-head"><h2>3D Office Building</h2><p>Five-level glass headquarters · Select a floor or click an AI robot</p></div>
+<div class="stage-head"><h2>3D Office Building</h2><p>Five-level glass headquarters · Select a floor or click an AI employee</p></div>
 <canvas id="view"></canvas>
 <div class="hint">Drag to rotate · Scroll to zoom · Click a robot to inspect · Double-click to focus</div>
 </section>
@@ -158,10 +158,11 @@ function selectPerson(data){activePerson=data;document.querySelector('#chatTitle
 function sendChat(){const input=document.querySelector('#chatInput');const message=input.value.trim();if(!message)return;addChat(message,'me');input.value='';const reply='Got it. I will handle that as '+activePerson.role+' and share an update with the team.';setTimeout(()=>{addChat(reply,'agent');if('speechSynthesis' in window){const utterance=new SpeechSynthesisUtterance(reply);utterance.rate=1;window.speechSynthesis.speak(utterance);}},450);}
 document.querySelector('#chatSend').addEventListener('click',sendChat);
 document.querySelector('#chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendChat();});
-\nfunction showInfo(data){
+
+function showInfo(data){
  const el=document.querySelector('#info');
  if(data.kind==='manager'){el.innerHTML='<h3>👔 AI Manager</h3><p><b>Chief AI Officer</b></p><p>'+data.desc+'</p><p>Status: <span style="color:#75edb1">● Online</span></p>';return}
- el.innerHTML='<h3>🤖 '+data.id+'</h3><p><b>'+data.role+'</b></p><p>Department: '+data.department+'</p><p>'+data.desc+'</p><p>Status: <span style="color:#75edb1">● Working</span></p>';
+ el.innerHTML='<h3>👤 '+data.id+'</h3><p><b>'+data.role+'</b></p><p>Department: '+data.department+'</p><p>'+data.desc+'</p><p>Status: <span style="color:#75edb1">● Working</span></p>';
 }
 function setFloor(i){
  selectedFloor=i;document.querySelectorAll('.floor-btn').forEach(b=>b.classList.toggle('active',Number(b.dataset.floor)===i));
