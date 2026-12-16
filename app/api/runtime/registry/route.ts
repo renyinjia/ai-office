@@ -1,10 +1,13 @@
 import { NextResponse } from "next/server";
-import { agents } from "@/lib/agents";
+import { getRuntimeRegistry } from "@/lib/runtime";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
 export async function GET() {
-  return NextResponse.json({
-    agents: agents.map(({ id, name, title, department, status, task }) => ({
-      id, name, title, department, status, task
-    }))
-  });
+  try {
+    return NextResponse.json(await getRuntimeRegistry());
+  } catch {
+    return NextResponse.json({ error: "Could not load the runtime agent registry." }, { status: 502 });
+  }
 }
