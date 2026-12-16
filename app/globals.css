@@ -1,5 +1,4 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
-@import "tailwindcss";
 
 :root{color-scheme:dark;--bg:#0a111d;--panel:#101c2b;--panel2:#132235;--line:#23364a;--muted:#8498ae;--text:#eaf1f7;--teal:#77cbd0;--gold:#d9b77d}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px}button,input{font:inherit}button{cursor:pointer}.app-shell{min-height:100vh;display:grid;grid-template-columns:232px minmax(0,1fr);background:radial-gradient(ellipse at 80% 0%,#14263a 0,transparent 40%),var(--bg)}
