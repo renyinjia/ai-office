@@ -106,7 +106,7 @@ export async function sendRuntimeChat(input: {
         model: process.env.AI_MODEL,
         messages: [
           { role: "system", content: agent.systemPrompt },
-          ...input.history,
+          ...history,
           { role: "user", content: input.message }
         ],
         temperature: 0.5
