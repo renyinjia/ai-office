@@ -86,17 +86,17 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
 import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
 
 const canvas=document.querySelector('#view');
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x0a192b);scene.fog=new THREE.Fog(0x0a192b,24,48);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0xb8e8ff);scene.fog=new THREE.Fog(0xdaf4ff,30,58);
 const camera=new THREE.PerspectiveCamera(38,1,.1,100);camera.position.set(15,13,19);
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;
 const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,5,0);controls.enableDamping=true;controls.minDistance=9;controls.maxDistance=32;controls.maxPolarAngle=Math.PI*.49;
 scene.add(new THREE.HemisphereLight(0xb9e4ff,0x26334a,2));
 const key=new THREE.DirectionalLight(0xffffff,3);key.position.set(8,18,12);key.castShadow=true;key.shadow.mapSize.set(2048,2048);scene.add(key);
 const fill=new THREE.PointLight(0x36aaff,45,30);fill.position.set(-9,9,5);scene.add(fill);
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0x0b1725,roughness:.9}));ground.rotation.x=-Math.PI/2;ground.position.y=-.15;ground.receiveShadow=true;scene.add(ground);
-const grid=new THREE.GridHelper(60,60,0x25425f,0x152b42);grid.position.y=-.13;scene.add(grid);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshToonMaterial({color:0xbce8a4}));ground.rotation.x=-Math.PI/2;ground.position.y=-.15;ground.receiveShadow=true;scene.add(ground);
+const grid=new THREE.GridHelper(60,60,0x8cc58b,0xb1dca8);grid.position.y=-.13;scene.add(grid);
 const building=new THREE.Group();scene.add(building);
-const mats={frame:new THREE.MeshStandardMaterial({color:0x819bb5,metalness:.65,roughness:.3}),glass:new THREE.MeshPhysicalMaterial({color:0x4ca9d5,metalness:.25,roughness:.12,transparent:true,opacity:.13,side:THREE.DoubleSide,depthWrite:false}),floor:new THREE.MeshStandardMaterial({color:0x20364d,metalness:.25,roughness:.65}),trim:new THREE.MeshStandardMaterial({color:0x4d7698,metalness:.7,roughness:.25}),white:new THREE.MeshStandardMaterial({color:0xdcecff,roughness:.5}),desk:new THREE.MeshStandardMaterial({color:0x526d87,roughness:.65})};
+const mats={frame:new THREE.MeshToonMaterial({color:0x765b83}),glass:new THREE.MeshToonMaterial({color:0xa9e5f2,transparent:true,opacity:.42,side:THREE.DoubleSide,depthWrite:false}),floor:new THREE.MeshToonMaterial({color:0xffdca3}),trim:new THREE.MeshToonMaterial({color:0x8c78b8}),white:new THREE.MeshToonMaterial({color:0xfff6dc}),desk:new THREE.MeshToonMaterial({color:0xb88a69})};
 const levelH=2.35,baseY=.3,W=8.5,D=7.2;
 function box(parent,w,h,d,mat,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
 function line(parent,a,b,r,mat){const dir=new THREE.Vector3().subVectors(b,a);const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,dir.length(),8),mat);m.position.copy(a).add(b).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.normalize());parent.add(m);return m}
@@ -153,20 +153,20 @@ for(const z of [-3.7,3.7])box(building,W+.2,.8,.08,mats.frame,0,roofY+.48,z);
 box(building,.55,1.3,.55,mats.trim,2.9,roofY+.7,-2.3);line(building,new THREE.Vector3(2.9,roofY+1.35,-2.3),new THREE.Vector3(2.9,roofY+2.2,-2.3),.035,new THREE.MeshStandardMaterial({color:0x62dfff,emissive:0x62dfff,emissiveIntensity:2}));
 function makeRobot(color,manager){
  const root=new THREE.Group();
- const skin=new THREE.MeshStandardMaterial({color:manager?0xc98f68:[0xe2b18d,0x9b684c,0xf0c7a4,0xb87958][Math.floor(Math.random()*4)],roughness:.82});
- const hair=new THREE.MeshStandardMaterial({color:[0x30251f,0x5a3928,0x17191e,0x806044][Math.floor(Math.random()*4)],roughness:.95});
+ const skin=new THREE.MeshToonMaterial({color:manager?0xc98f68:[0xe2b18d,0x9b684c,0xf0c7a4,0xb87958][Math.floor(Math.random()*4)]});
+ const hair=new THREE.MeshToonMaterial({color:[0x30251f,0x5a3928,0x17191e,0x806044][Math.floor(Math.random()*4)]});
  const head=new THREE.Mesh(new THREE.SphereGeometry(.19,18,14),skin);head.position.y=.88;head.castShadow=true;root.add(head);
  const hairstyle=new THREE.Mesh(new THREE.SphereGeometry(.195,16,10,0,Math.PI*2,0,Math.PI*.55),hair);hairstyle.position.set(0,.96,-.015);root.add(hairstyle);
  const neck=new THREE.Mesh(new THREE.CylinderGeometry(.055,.06,.12,10),skin);neck.position.y=.68;root.add(neck);
- const shirt=new THREE.Mesh(new THREE.CapsuleGeometry(.19,.28,4,10),new THREE.MeshStandardMaterial({color,roughness:.72}));shirt.position.y=.43;shirt.castShadow=true;root.add(shirt);
+ const shirt=new THREE.Mesh(new THREE.CapsuleGeometry(.19,.28,4,10),new THREE.MeshToonMaterial({color}));shirt.position.y=.43;shirt.castShadow=true;root.add(shirt);
  const arms=[],legs=[];
  for(const side of [-1,1]){
   const armPivot=new THREE.Group();armPivot.position.set(side*.22,.57,0);root.add(armPivot);
   const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.055,.22,3,8),skin);arm.position.y=-.16;arm.castShadow=true;armPivot.add(arm);
   const hand=new THREE.Mesh(new THREE.SphereGeometry(.06,10,8),skin);hand.position.y=-.32;armPivot.add(hand);arms.push(armPivot);
   const legPivot=new THREE.Group();legPivot.position.set(side*.105,.27,0);root.add(legPivot);
-  const trousers=new THREE.Mesh(new THREE.CapsuleGeometry(.07,.22,3,8),new THREE.MeshStandardMaterial({color:0x26364a,roughness:.9}));trousers.position.y=-.13;legPivot.add(trousers);
-  const shoe=new THREE.Mesh(new THREE.BoxGeometry(.13,.07,.22),new THREE.MeshStandardMaterial({color:0x18202b}));shoe.position.set(0,-.28,.045);legPivot.add(shoe);legs.push(legPivot);
+  const trousers=new THREE.Mesh(new THREE.CapsuleGeometry(.07,.22,3,8),new THREE.MeshToonMaterial({color:0x8b789a}));trousers.position.y=-.13;legPivot.add(trousers);
+  const shoe=new THREE.Mesh(new THREE.BoxGeometry(.13,.07,.22),new THREE.MeshToonMaterial({color:0x51465f}));shoe.position.set(0,-.28,.045);legPivot.add(shoe);legs.push(legPivot);
  }
  const bubbleCanvas=document.createElement('canvas');bubbleCanvas.width=512;bubbleCanvas.height=160;
  const bc=bubbleCanvas.getContext('2d');bc.fillStyle='rgba(8,22,39,.95)';bc.strokeStyle='#'+color.toString(16).padStart(6,'0');bc.lineWidth=7;bc.beginPath();bc.roundRect(8,8,496,140,24);bc.fill();bc.stroke();bc.fillStyle='#fff';bc.font='bold 30px Arial';bc.textAlign='center';bc.fillText('Working with the team...',256,92);
